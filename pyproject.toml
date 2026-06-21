@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-fusion"
+version = "0.1.0"
+description = "Open, vendor-neutral Fusion: fan-out to a model panel, judge distills, synthesize one grounded answer."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "open-fusion"}]
+keywords = ["llm", "mixture-of-agents", "fusion", "multi-model", "openrouter"]
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6.0"]
+test = ["pytest>=7"]
+
+[project.scripts]
+open-fusion = "open_fusion.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+open_fusion = ["py.typed"]

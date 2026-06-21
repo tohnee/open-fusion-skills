@@ -1,0 +1,21 @@
+# Panel presets for open-fusion. Edit slugs as vendors update them.
+# Verify current slugs at https://openrouter.ai/models
+#
+# load_preset() reads this file when PyYAML is installed; when PyYAML is NOT
+# installed, built-in defaults that mirror this file are used, so the package
+# stays zero-dependency. Editing this file only takes effect with PyYAML present.
+
+quality:
+  # ~3x+ the cost of one frontier model; buys the quality ceiling.
+  judge: anthropic/claude-opus-4.1
+  panel:
+    - anthropic/claude-opus-4.1
+    - openai/gpt-5
+
+budget:
+  # ~0.4-0.5x a single frontier model while approaching it.
+  judge: google/gemini-2.5-flash
+  panel:
+    - google/gemini-2.5-flash
+    - anthropic/claude-haiku-4.5
+    - deepseek/deepseek-chat
